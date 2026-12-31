@@ -11,6 +11,7 @@ import tekst,muzika,slika
 from brojevi import pretvori
 FPS=30; B=muzika.B
 def skini(u,p):
+    if u.startswith('/'): u='https://rolaj-me.com'+u        # fotke iz panela idu preko sajta, umanjene (štedi Supabase)
     r=urllib.request.Request(u,headers={'User-Agent':'Mozilla/5.0'}); open(p,'wb').write(urllib.request.urlopen(r,timeout=30).read()); return p
 def ff(*a): subprocess.run(['ffmpeg','-y','-loglevel','error',*a],check=True)
 def fokus(p):
