@@ -9,9 +9,6 @@ on:
       dana:
         description: Koliko dana unazad gledati
         default: '2'
-      posalji:
-        description: ID klipa sa stranice koji treba objaviti sada
-        default: ''
   push:
     branches: [main]
     paths: ['tiktok/program/**', '.github/workflows/tiktok.yml']
@@ -45,18 +42,9 @@ jobs:
           command -v ffmpeg || (sudo apt-get update -q && sudo apt-get install -yq ffmpeg)
           python3 -m venv "$RUNNER_TEMP/v" && "$RUNNER_TEMP/v/bin/pip" install -q -r tiktok/program/requirements.txt
           "$RUNNER_TEMP/v/bin/python" tiktok/program/objavi.py "$RUNNER_TEMP/k"
-      - name: Sačuvaj i objavi
-        if: steps.p.outputs.ids != '' || inputs.posalji != ''
+      # Objavu na TikTok radi Supabase funkcija tiktok-objavi (preko Buffera), kad vidi novi klip na grani.
+      - name: Sačuvaj
+        if: steps.p.outputs.ids != ''
         env:
           T: ${{ github.token }}
-          BUFFER_KEY: ${{ secrets.BUFFER_KEY }}
-          POSALJI: ${{ inputs.posalji }}
-        run: |
-          K="$RUNNER_TEMP/k"; P=tiktok/program
-          python3 $P/posalji.py "$K" oznaci "$POSALJI"
-          bash $P/sacuvaj.sh "$K"
-          if [ -n "$BUFFER_KEY" ]; then
-            python3 $P/posalji.py "$K" salji
-            bash $P/sacuvaj.sh "$K"
-            [ ! -e "$RUNNER_TEMP/greska" ]
-          fi
+        run: bash tiktok/program/sacuvaj.sh "$RUNNER_TEMP/k"
