@@ -1,0 +1,64 @@
+<!doctype html><meta charset=utf-8><style>
+@font-face{font-family:B;font-weight:600;src:url(fontovi/BarlowCondensed-SemiBold.ttf)}@font-face{font-family:B;font-weight:800;src:url(fontovi/BarlowCondensed-ExtraBold.ttf)}@font-face{font-family:B;font-weight:900;src:url(fontovi/BarlowCondensed-Black.ttf)}@font-face{font-family:RI;font-weight:800;src:url(fontovi/ExtraBold.ttf)}
+*{box-sizing:border-box;margin:0}body{width:1080px;height:1920px;overflow:hidden;position:relative;background:#0e0f13;color:#fff;font-family:B;font-weight:800}
+.k{position:absolute;inset:0;overflow:hidden;visibility:hidden}.a,.bg{position:absolute}.bg{left:-54px;top:-96px;width:1188px;height:2112px}
+.vel{left:0;width:1080px;text-align:center;font-weight:900;text-transform:uppercase;line-height:.86;white-space:nowrap;letter-spacing:-.01em}
+.sj{left:0;right:0;bottom:0;height:1150px;background:linear-gradient(rgba(10,11,14,0),rgba(10,11,14,.86) 48%,rgba(10,11,14,.97))}
+.t{left:60px;width:900px;text-transform:uppercase;line-height:.98;letter-spacing:-.005em}.t span,.p span{display:inline-block;white-space:pre}
+.p{left:60px;width:900px;font-weight:800;line-height:1.06}
+.kat{display:inline-block;font-size:44px;line-height:1;letter-spacing:.05em;background:#d3122a;padding:11px 20px 14px;text-transform:uppercase}
+.kar{background:#fff;padding:14px;box-shadow:0 40px 90px rgba(0,0,0,.5)}.kar div{overflow:hidden;width:100%;height:100%;position:relative}.kar img{position:absolute}
+.br{left:0;width:1080px;text-align:center;font-weight:900;line-height:.8;letter-spacing:-.03em;font-variant-numeric:tabular-nums}.bl{left:90px;width:860px;text-align:center;line-height:1;text-transform:uppercase}
+.logo{left:60px;top:150px;font-family:RI;font-weight:800;font-size:40px;letter-spacing:-.02em;color:#1a1a1a;background:#fff;padding:9px 18px;z-index:9}.logo b{color:#d3122a}
+.kr{right:60px;top:166px;font-weight:600;font-size:27px;color:#fff;opacity:.8;z-index:9}
+.pr{position:absolute;top:-60px;height:2040px;width:1500px;z-index:8;transform:translateX(3000px)}
+</style><body><div class="a logo">ROLaj <b>ME</b></div><div class="a kr"></div><div class=pr id=x1></div><div class=pr id=x2 style="background:#fff"></div>
+<script>
+const $=q=>document.querySelector(q),cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),iz=x=>1-Math.pow(1-cl(x),4),op=x=>{x=cl(x);return x<=0?0:1+2.2*Math.pow(x-1,3)+1.2*Math.pow(x-1,2)};
+let D,F=[];
+const el=(p,c,s,h='')=>{const e=document.createElement('div');e.className=c;e.style.cssText=s;e.innerHTML=h;p.append(e);return e};
+const im=(p,s,src)=>{const e=new Image;e.className='a';e.style.cssText=s;e.src=src;p.append(e);return e};
+function rij(e,t,tim){const o=[];t.split(' ').forEach((w,i,a)=>{const s=document.createElement('span');s.textContent=w+(i<a.length-1?' ':'');if(tim&&tim.some(q=>w.replace(/^[^\p{L}]+/u,'').startsWith(q)))s.style.color='var(--z)';e.append(s);if(i<a.length-1)e.append(document.createElement('wbr'));o.push(s)});return o}
+const fit=(e,H,s,m)=>{do{e.style.fontSize=s+'px';s-=2}while(s>m&&(e.offsetHeight>H||e.scrollWidth>e.clientWidth+1))};
+const fitW=(e,W,s)=>{e.style.width='max-content';e.style.fontSize=s+'px';if(e.offsetWidth>W)e.style.fontSize=s*W/e.offsetWidth+'px';e.style.width=''};
+// igrač: skala i položaj po tipu kadra
+function igrac(k,h,cx,y){const[w0,h0]=D.izrez.vel,z=Math.min(h/h0,1500/w0);y=Math.min(y,(y==410?790:700)-D.izrez.fy*h0*z);return im(k,`width:${w0*z}px;left:${cx-w0*z*D.izrez.fx}px;top:${y}px;${maskaIv()}`,D.izrez.src)}
+function maskaIv(){const[l,g,r,b]=D.izrez.ivice,m=[];if(b)m.push('linear-gradient(#000 72%,transparent 99%)');if(l)m.push('linear-gradient(90deg,transparent,#000 9%)');if(r)m.push('linear-gradient(270deg,transparent,#000 9%)');if(g)m.push('linear-gradient(transparent,#000 7%)');return m.length?`-webkit-mask-image:${m.join(',')};-webkit-mask-composite:source-in`:''}
+function foto(k,f,x,y,w,h,r){const c=el(k,'a kar',`left:${x}px;top:${y}px;width:${w}px;height:${h}px;transform:rotate(${r}deg)`,'<div></div>');const i=new Image;i.src=f.src;c.firstChild.append(i);i.dataset.f=JSON.stringify([f.fx,f.fy,w-28,h-28]);return[c,i]}
+function smjesti(i,z){const[fx,fy,w,h]=JSON.parse(i.dataset.f),b=Math.max(w/i.naturalWidth,h/i.naturalHeight)*z,W=i.naturalWidth*b,H=i.naturalHeight*b;i.style.width=W+'px';i.style.left=cl(w/2-fx*W,w-W,0)+'px';i.style.top=cl(h/2-fy*H,h-H,0)+'px'}
+async function init(d){D=d;await Promise.all(['600 40px B','800 40px B','900 40px B','800 40px RI'].map(f=>document.fonts.load(f,'šđčćžA')));
+ document.body.style.setProperty('--z',d.svijetla);$('#x1').style.background=`rgb(${d.boja})`;
+ for(const s of d.kadrovi){const k=el(document.body,'k','');const f={k,s,bg:im(k,'',s.tamno?'bg1.jpg':'bg0.jpg')};f.bg.className='bg';F.push(f);
+  if(s.v=='naslov'){
+   if(d.izrez){f.vel=[0,1].map(q=>{const e=el(k,'a vel',`top:0;${q?'color:transparent;-webkit-text-stroke:4px rgba(255,255,255,.55)':''}`);e.textContent=d.rijec;fitW(e,1000,460);return e});const h=f.vel[0].offsetHeight;f.vel[0].style.top='235px';f.vel[1].style.top=235+h*.93+'px';f.ig=igrac(k,1090,540,410)}
+   else if(d.foto.length){[f.kar,f.sl]=foto(k,d.foto[0],-20,-20,1120,1230,0)}else if(d.grb)f.ig=im(k,'left:240px;top:330px;width:600px;height:600px;object-fit:contain',d.grb);
+   el(k,'a sj','');f.h=el(k,'a','left:60px;width:900px;');f.kat=el(f.h,'kat','',d.kat);f.t=el(f.h,'t','margin-top:22px');f.w=rij(f.t,d.naslov,d.tim);f.t.style.width='900px';fit(f.t,440,136,70);f.h.style.top=1530-f.h.offsetHeight+'px'}
+  if(s.v=='tekst'){f.t=el(k,'a p','z-index:5');const ig=s.vid=='igrac'&&d.izrez;if(ig){f.ig=igrac(k,d.izrez.vel[1]/d.izrez.vel[0]>1.25?2000:1500,540,300);el(k,'a sj','height:1000px')}
+   else if(d.foto.length){const q=d.foto[s.fi%d.foto.length];[f.kar,f.sl]=foto(k,q,60,340,960,Math.round(Math.min(800,Math.max(560,932/q.o+28))),s.nag);}
+   else if(d.grb)f.ig=im(k,'left:290px;top:420px;width:500px;height:500px;object-fit:contain',d.grb);
+   f.w=rij(f.t,s.tekst,d.tim);fit(f.t,370,112,66);f.t.style.top=(ig?1530-f.t.offsetHeight:(f.kar?340+f.kar.offsetHeight+70:1130))+'px'}
+  if(s.v=='broj'){if(d.grb)f.gg=im(k,'left:-60px;top:360px;width:1200px;height:1200px;object-fit:contain;opacity:.1;filter:grayscale(1) brightness(2)',d.grb);
+   f.b=el(k,'a br','top:640px');f.b.textContent=s.broj;fitW(f.b,900,s.broj.length<4?620:420);f.b.style.top=1010-f.b.offsetHeight+'px';f.l=el(k,'a bl','top:1085px');f.l.textContent=s.opis;fit(f.l,260,120,70);
+   if(s.gore){f.g=el(k,'a','left:60px;width:900px;top:300px;display:flex;align-items:center;gap:28px;font-size:64px;text-transform:uppercase;line-height:1');if(d.grb)f.g.innerHTML=`<img src="${d.grb}" style="width:130px;height:130px;object-fit:contain">`;const z=document.createElement('div');z.textContent=s.gore;f.g.append(z)}}
+  if(s.v=='prelaz'){f.o=el(k,'a bl','top:470px;font-size:92px;opacity:.75;text-decoration-thickness:8px');f.o.textContent=s.iz;f.st=el(k,'a','left:490px;top:610px;width:100px;height:120px','<svg viewBox="0 0 100 120" width=100 height=120><path d="M50 4v96M12 66l38 40 38-40" stroke="#fff" stroke-width=14 fill=none /></svg>');if(d.grb)f.ig=im(k,'left:310px;top:770px;width:460px;height:460px;object-fit:contain;filter:drop-shadow(0 20px 50px rgba(0,0,0,.4))',d.grb);f.u=el(k,'a vel',`top:${d.grb?1270:800}px`);f.u.textContent=s.u;fitW(f.u,920,230)}
+  if(s.v=='kraj'){if(d.izrez){f.ig=igrac(k,1050,540,250);el(k,'a sj','height:1250px')}else if(d.grb)f.ig=im(k,'left:330px;top:400px;width:420px;height:420px;object-fit:contain',d.grb);
+   f.a=el(k,'a','left:0;width:1080px;top:1000px;text-align:center',`<div style="display:inline-block;background:#fff;color:#1a1a1a;font-family:RI;font-weight:800;font-size:112px;letter-spacing:-.035em;padding:14px 40px 20px">ROLaj <b style="color:#d3122a">ME</b></div>`);
+   f.c=el(k,'a bl','top:1225px;font-size:104px');f.c.textContent=d.zavrsnica;f.d=el(k,'a bl','top:1350px;font-size:88px;text-transform:none;color:var(--z)');f.d.textContent='rolaj-me.com'}}
+ await Promise.all([...document.images].map(i=>i.decode()));F.forEach(f=>f.sl&&smjesti(f.sl,1))}
+function kadar(t){let n=0;D.kadrovi.forEach((s,i)=>{if(t>=s.od-1e-6)n=i});F.forEach((f,i)=>f.k.style.visibility=i==n?'visible':'hidden');const f=F[n],s=f.s,u=t-s.od,L=s.do-s.od,p=cl(u/L);
+ const ud=Math.exp(-((t%.5)/.5)*7)*.008;f.bg.style.transform=`scale(${1.02+.05*p+ud}) translateX(${(p-.5)*30}px)`;
+ {const q=s.v=='naslov'||s.v=='kraj'||(s.v=='tekst'&&s.vid=='igrac')?D.foto[0]:s.v=='tekst'?D.foto[s.fi%D.foto.length]:null,z=q&&q.kredit?'Foto: '+q.kredit:'';if($('.kr').textContent!=z)$('.kr').textContent=z}$('.logo').style.opacity=s.v=='kraj'?0:1;
+ const ul=n==0?1-iz(u/.5):1-iz(u/.32);
+ if(f.w)f.w.forEach((w,i)=>{const v=s.r[i],a=iz((u-v)/.22);w.style.opacity=a;w.style.transform=`translateY(${(1-a)*40}px) scale(${1+.12*(1-a)})`});
+ if(s.v=='naslov'){if(f.vel){f.vel[0].style.transform=`translateX(${-ul*500+p*-26}px)`;f.vel[1].style.transform=`translateX(${ul*500+p*26}px)`}
+  if(f.ig){f.ig.style.transformOrigin='50% 60%';f.ig.style.transform=`translateY(${ul*180}px) scale(${1+.09*p+ud+.06*ul})`}if(f.sl)smjesti(f.sl,1+.12*p+.12*ul);const q=iz((u-.1)/.25);f.kat.style.clipPath=`inset(0 ${100-100*q}% 0 0)`}
+ if(s.v=='tekst'){const m=s.smjer;if(f.ig){f.ig.style.transformOrigin='50% 20%';f.ig.style.transform=`translate(${m*(p-.5)*50+m*ul*220}px,${p*-14}px) scale(${1.0+.06*p+ud})`}
+  if(f.kar){f.kar.style.transform=`translateX(${m*ul*700}px) rotate(${s.nag*(1+ul*3)}deg) scale(${1+.02*p+ud})`;smjesti(f.sl,1.02+.13*p)}}
+ if(s.v=='broj'){const a=op(u/.34);f.b.style.transform=`scale(${.4+.6*a+.03*p+ud*2})`;f.b.style.opacity=cl(u/.08);if(/^\d{1,3}$/.test(s.broj)&&+s.broj>3)f.b.textContent=Math.round(+s.broj*iz(u/.75));const b=iz((u-.16)/.3);f.l.style.opacity=b;f.l.style.transform=`translateY(${(1-b)*50}px)`;if(f.gg)f.gg.style.transform=`scale(${1+.08*p}) rotate(${-3+4*p}deg)`;if(f.g&&s.prvi){const c=iz(u/.35);f.g.style.transform=`translateX(${(1-c)*-300}px)`;f.g.style.opacity=c}}
+ if(s.v=='prelaz'){f.o.style.opacity=.75*iz(u/.3);const a=iz((u-.35)/.3),b=op((u-.55)/.4),c=iz((u-.7)/.35);f.st.style.opacity=a;f.st.style.transform=`translateY(${(1-a)*-60}px)`;if(f.ig){f.ig.style.opacity=cl((u-.55)/.08);f.ig.style.transform=`scale(${.4+.6*b+.04*p+ud})`}f.u.style.opacity=c;f.u.style.transform=`translateY(${(1-c)*70}px)`}
+ if(s.v=='kraj'){if(f.ig){f.ig.style.transformOrigin='50% 30%';f.ig.style.transform=`scale(${1+.05*p+ud})`}const a=op(u/.36),b=iz((u-.2)/.3),c=iz((u-.4)/.3);f.a.style.transform=`scale(${.6+.4*a})`;f.a.style.opacity=cl(u/.08);f.c.style.opacity=b;f.c.style.transform=`translateY(${(1-b)*40}px)`;f.d.style.opacity=c;f.d.style.transform=`translateY(${(1-c)*40}px)`}
+ // prelaz između cjelina: dvije kose trake
+ let q=null;for(const s of D.kadrovi)if(s.rez&&Math.abs(t-s.od)<.24)q=(t-s.od)/.24;
+ for(const[e,o]of[['#x1',0],['#x2',.18]]){$(e).style.transform=q===null?'translateX(3000px)':`translateX(${-210+ (q+(q<0?-o:o))*1900}px) skewX(-14deg)`;$(e).style.width=o?'1500px':'1560px'}
+}
+</script>

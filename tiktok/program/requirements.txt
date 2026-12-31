@@ -1,0 +1,6 @@
+playwright==1.56.0
+opencv-python-headless<5
+onnxruntime
+numpy
+scipy
+pillow
